@@ -1,0 +1,25 @@
+main.html -> file principale contenente gli elementi presenti nel sito, caricamento dei css e degli script. L'aspetto grafico è totalmente esterno. Mentre la parte funzionale è tutta nel file javascript.
+
+my-styles.css -> file contenente quasi tutte le gestioni dell'estetica del sito (alcune vengono manipolate dinamicamente tramite javascript). Include anche sovrascrizioni di elementi che sono stati implementati da BootStrap5.
+
+game.js -> file principale di gestione della parte funzionale del sito, alcune manipolazioni grafice ed interazione con il lato server che vengono gestite da jquery e ajax.
+
+cartelle icons e images -> contengono tutte le immagini e icon utilizzate nel sito
+
+delete_account.php -> utilizzato per gestire l'eliminazione dell'account.
+
+get_global_stats.php -> utilizzato per reperire la classifica delle statistiche globali dal server.
+
+get_personal_.php -> utilizzato per reperire la classifica delle statistiche personali dell'utente dal server.
+
+get_username.php -> utilizzato per reperire l'username dell'utente loggato
+
+login.php -> utilizzato per effettuare e gestire il login
+
+logout.php -> utilizzato per effettuare il logout dell'utente loggato
+
+register.php -> utilizzato per effettuare e gestite la registrazione di un utente
+
+stats.php -> utilizzato per inviare le statistiche al server dopo ogni partita.
+
+cartella vocab -> contenente file js dove sono memorizzati gli array di stringhe che vengono usate per caricare il testo del gioco.

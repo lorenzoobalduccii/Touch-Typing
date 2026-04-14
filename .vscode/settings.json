@@ -1,0 +1,10 @@
+{
+    "intelephense.stubs": [
+        "Core",
+        "standard",
+        "pgsql",
+        "session",
+        "json",
+        "date"
+    ]
+}

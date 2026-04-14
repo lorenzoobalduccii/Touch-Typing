@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <title>FlowType: Find Your Flow with Every Stroke</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn touch typing to improve your typing speed and accuracy.">
+    <meta name="keywords"
+        content="Touch Typing, Typing Practice, Typing Speed, Typing Accuracy, Typing, Blind Typing, Touch Keyboarding">
+    <meta name="author" content="Chen Angelo, Balducci Lorenzo">
+    <link rel="shortcut icon" href="assets/icons/keyboard.svg">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/keyboard.svg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="assets/css/my-styles.css">
+    <noscript>Sorry, your browser does not support JavaScript!</noscript>
+</head>
+
+<body>
+    <header>
+        <button id="id-menu" class="btn btn-outline-light round-button" type="button" data-bs-toggle="offcanvas"
+            data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions">
+            <img src="assets/icons/bars-solid.svg" alt="img-menu">
+        </button>
+        <div>
+            <h1>
+                <div class="h1-title"></div>
+                <div class="subtitle"></div>
+            </h1>
+        </div>
+        <button id="id-login" class="btn btn-outline-light round-button" aria-label="User login">
+            <img src="assets/icons/user-solid-xs.svg" alt="img-login">
+        </button>
+        <!-- MODALE LOGIN E REGISTRAZIONE -->
+        <div class="modal login-modal" id="modal-lr" role="dialog" aria-modal="true" aria-label="Login e Registrazione">
+            <div class="modal-content">
+                <div class="div-modal-span-close">
+                    <span class="modal-span-close" data-modal-target="modal-lr" aria-label="Close">&times;</span>
+                </div>
+                <div class="lrContainer">
+                    <div class="authContainer" id="loginContainer">
+                        <form id="form-login">
+                            <label for="username-login">Username:</label>
+                            <input type="text" id="username-login" name="username-login" maxlength="32" size="40"
+                                required aria-required="true" autocomplete="username">
+                            <hr>
+                            <label for="password-login">Password:</label>
+                            <input type="password" id="password-login" name="password-login" maxlength="32" size="40"
+                                required aria-required="true" autocomplete="current-password">
+                            <hr>
+                            <button type="submit" id="submit-login" name="submit-login">Login</button>
+                            <button type="reset" id="reset-login" name="reset-login">Reset</button>
+                        </form>
+                    </div>
+                    <div id="verticale"></div>
+                    <div class="authContainer" id="registerContainer">
+                        <form id="form-register">
+                            <label for="name-register">Name:</label>
+                            <input type="text" id="name-register" name="name-register" maxlength="32" size="40" required
+                                aria-required="true">
+                            <hr>
+                            <label for="surname-register">Surname:</label>
+                            <input type="text" id="surname-register" name="surname-register" maxlength="32" size="40"
+                                required aria-required="true">
+                            <hr>
+                            <label for="username-register">Username:</label>
+                            <input type="text" id="username-register" name="username-register" maxlength="32" size="40"
+                                required aria-required="true" autocomplete="username">
+                            <hr>
+                            <label for="email-register">Email:</label>
+                            <input type="email" id="email-register" name="email-register" maxlength="128" size="40"
+                                required aria-required="true">
+                            <hr>
+                            <label for="password-register">Password:</label>
+                            <input type="password" id="password-register" name="password-register" maxlength="32"
+                                size="40" required aria-required="true" autocomplete="new-password">
+                            <hr>
+                            <button type="submit" id="submit-register" name="submit-register">Register</button>
+                            <button type="reset" id="reset-register" name="reset-register">Reset</button>
+                        </form>
+                    </div>
+                    <span id="register-message">Non sei registrato? <span class="lr-custom-link"
+                            id="link-register">Registrati</span></span>
+                    <span id="login-message">Già registrato? <span class="lr-custom-link"
+                            id="link-login">Login</span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODALE SE EFFETTUATO CON SUCCESSO LOGIN -->
+        <div class="modal" id="if-logged-modal" role="dialog" aria-modal="true" aria-label="Statistiche utente">
+            <div class="modal-content logged-modal">
+                <div class="div-modal-span-close" id="id-span-logged-modal">
+                    <span class="modal-span-close" data-modal-target="if-logged-modal" aria-label="Close">&times;</span>
+                    <span id="username-display"></span>
+                    <span></span>
+                </div>
+                <!-- tabelle statistiche -->
+                <div class="logged-tables">
+                    <div class="global-table">
+                        <div class="table-title">
+                            <h3>GLOBAL</h3>
+                        </div>
+                        <table class="table-fill">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">Username</th>
+                                    <th class="text-center">WPM</th>
+                                    <th class="text-center">Acc</th>
+                                    <th class="text-center">Date</th>
+                                </tr>
+                            </thead>
+                            <tbody class="table-hover">
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="personal-table">
+                        <div class="table-title">
+                            <h3>PERSONAL</h3>
+                        </div>
+                        <table class="table-fill">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">Username</th>
+                                    <th class="text-center">WPM</th>
+                                    <th class="text-center">Acc</th>
+                                    <th class="text-center">Date</th>
+                                </tr>
+                            </thead>
+                            <tbody class="table-hover">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="div-logout-btn">
+                    <button id="delete-account-btn" class="btn btn-primary">Delete Account</button>
+                    <button id="logout-btn" class="btn btn-primary">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- BOOTSTRAP OFFCANVAS -->
+    <div class="offcanvas offcanvas-start" data-bs-scroll="true" tabindex="-1" id="offcanvasWithBothOptions"
+        aria-labelledby="offcanvasWithBothOptionsLabel" data-bs-animation="1">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="offcanvasWithBothOptionsLabel">Settings</h5>
+            <button id="id-menu-btn-close" type="button" class="btn-close" data-bs-dismiss="offcanvas"
+                aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <!-- toggle switch modalita time/word -->
+            <div class="sidebar-div border-bottom border-bottom-nostra">
+                <div id="id-l-words">WORD</div>
+                <label class="switch">
+                    <input type="checkbox" id="id-mode-selection" checked>
+                    <span class="slider"></span>
+                </label>
+                <div id="id-l-time">TIME</div>
+            </div>
+            <!-- selezione tipo di testo generato -->
+            <div class="sidebar-div border-bottom border-bottom-nostra" id="id-text-type-settings">
+                <div class="btn-check-custom">
+                    <div class="settings-label">Type</div>
+                    <input type="radio" class="btn-check" name="text-type" id="mode-words" value="words" checked>
+                    <label class="btn btn-nostra" for="mode-words">WORDS</label>
+                    <input type="radio" class="btn-check" name="text-type" id="mode-paragraphs" value="paragraphs">
+                    <label class="btn btn-nostra" for="mode-paragraphs">PARAGRAPHS</label>
+                    <input type="radio" class="btn-check" name="text-type" id="mode-custom" value="custom">
+                    <label class="btn btn-nostra" for="mode-custom">CUSTOM</label>
+                    <div class="modal" id="mode-custom-modal" role="dialog" aria-modal="true" aria-label="Testo personalizzato">
+                        <div class="modal-content">
+                            <div class="div-modal-span-close">
+                                <span class="modal-span-close" data-modal-target="mode-custom-modal" aria-label="Close">&times;</span>
+                            </div>
+                            <textarea name="custom-text" id="custom-txt" cols="30" rows="10"
+                                placeholder="Inserisci il testo..."></textarea>
+                            <div class="modal-btn-container">
+                                <button class="btn btn-secondary modal-btn-close"
+                                    id="btn-clear-word-type">Clear</button>
+                                <button class="btn btn-primary modal-btn-load" id="btn-load-word-type">Load</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- selezione numero di secondi di gioco -->
+            <div class="sidebar-div border-bottom border-bottom-nostra" id="id-seconds-settings">
+                <div class="btn-check-custom">
+                    <div class="settings-label">Seconds</div>
+                    <input type="radio" class="btn-check" name="options-time" id="time-15" value="15">
+                    <label class="btn btn-nostra" for="time-15">15</label>
+                    <input type="radio" class="btn-check" name="options-time" id="time-30" value="30">
+                    <label class="btn btn-nostra" for="time-30">30</label>
+                    <input type="radio" class="btn-check" name="options-time" id="time-60" value="60" checked>
+                    <label class="btn btn-nostra" for="time-60">60</label>
+                    <input type="radio" class="btn-check" name="options-time" id="time-cus" value="10">
+                    <label class="btn btn-nostra" for="time-cus">CUSTOM</label>
+                    <div class="modal" id="options-time-modal" role="dialog" aria-modal="true" aria-label="Tempo personalizzato">
+                        <div class="modal-content">
+                            <div class="div-modal-span-close">
+                                <span class="modal-span-close" data-modal-target="options-time-modal" aria-label="Close">&times;</span>
+                            </div>
+                            <div class="modal-input-container">
+                                <input type="number" id="input-time-custom" min="0" value="10">
+                            </div>
+                            <div class="modal-btn-container">
+                                <button class="btn btn-secondary modal-btn-close"
+                                    id="btn-clear-time-custom">Reset</button>
+                                <button class="btn btn-primary modal-btn-load" id="btn-load-time-custom">Load</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- selezione numero di parole di gioco -->
+            <div class="sidebar-div border-bottom border-bottom-nostra" id="id-words-settings">
+                <div class="btn-check-custom">
+                    <div class="settings-label">Words</div>
+                    <input type="radio" class="btn-check" name="options-words" id="words-15" value="15">
+                    <label class="btn btn-nostra" for="words-15">15</label>
+                    <input type="radio" class="btn-check" name="options-words" id="words-50" value="50">
+                    <label class="btn btn-nostra" for="words-50">50</label>
+                    <input type="radio" class="btn-check" name="options-words" id="words-100" value="100" checked>
+                    <label class="btn btn-nostra" for="words-100">100</label>
+                    <input type="radio" class="btn-check" name="options-words" id="words-cus" value="10">
+                    <label class="btn btn-nostra" for="words-cus">CUSTOM</label>
+                    <div class="modal" id="options-words-modal" role="dialog" aria-modal="true" aria-label="Parole personalizzate">
+                        <div class="modal-content">
+                            <div class="div-modal-span-close">
+                                <span class="modal-span-close" data-modal-target="options-words-modal" aria-label="Close">&times;</span>
+                            </div>
+                            <div class="modal-input-container">
+                                <input type="number" id="input-words-custom" min="0" value="10" max="1000">
+                            </div>
+                            <div class="modal-btn-container">
+                                <button class="btn btn-secondary modal-btn-close"
+                                    id="btn-clear-words-custom">Reset</button>
+                                <button class="btn btn-primary modal-btn-load" id="btn-load-words-custom">Load</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- selezione lingua dei paragrafi -->
+            <div class="sidebar-div border-bottom border-bottom-nostra" id="mode-paragraphs-language">
+                <div class="btn-check-custom">
+                    <div class="settings-label">Language</div>
+                    <input type="radio" class="btn-check" name="options-quotes" id="quotes-it" value="it">
+                    <label class="btn" for="quotes-it">IT</label>
+                    <input type="radio" class="btn-check" name="options-quotes" id="quotes-en" value="en" checked>
+                    <label class="btn" for="quotes-en">EN</label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- GAME CONTAINER -->
+    <div class="body-main-container">
+        <input type="text" class="invisible-text-field" id="invisible-typing" autocomplete="off">
+        <!-- input text resta invisibile all'utente-->
+        <div class="central-main-container">
+            <div class="settings-container">
+                <span class="settings-container-1">
+                    <span class="sc-mode-settings">
+                        <span>TIME</span>
+                    </span>
+                    <span class="sc-time-settings">
+                        <span>60</span>
+                    </span>
+                    <span class="sc-words-settings">
+                        <span>100</span>
+                    </span>
+                    <span class="sc-text-type">
+                        <span>WORDS</span>
+                    </span>
+                </span>
+                <span class="settings-container-2">
+                    <button class="btn btn-light btn-restart" id="id-btn-restart">Restart</button>
+                </span>
+            </div>
+            <div class="text-container">
+                <!-- Contenitore per le parole da digitare -->
+            </div>
+        </div>
+        <div class="result-details">
+            <div class="best-wpm border-bottom">
+                <span>BEST WPM: <b>0</b> Acc: <b>0</b> % </span>
+            </div>
+            <div class="last-wpm">
+                <span>LAST WPM: <b>0</b> Acc: <b>0</b> % </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification container -->
+    <div class="notification-box"> <!-- contenitore dinamico --></div>
+
+    <footer>
+        <span class="footer-custom-link" id="link-about-us">About us</span>
+        <span class="footer-custom-link" id="link-about-touch-typing">About Touch Typing</span>
+    </footer>
+    <!-- Modali footer-->
+    <div class="modal" id="modal-about-us" role="dialog" aria-modal="true" aria-label="About us">
+        <div class="modal-content">
+            <div class="div-modal-span-close">
+                <span class="modal-span-close chiara" data-modal-target="modal-about-us" aria-label="Close">&times;</span>
+            </div>
+            <div class="txt-about">
+                <p><b>Progetto LTW 23-24</b></p>
+                <p><b>Titolo progetto: FlowType - Learn to type better and faster</b></p>
+                <p>Gruppo 19:<br> Chen Angelo 1981817<br> Balducci Lorenzo 1993639</p>
+                <p>Il nostro progetto, "FlowType - Find Your Flow with Every Stroke", è una piattaforma
+                    semplice, minimalista e
+                    intuitiva progettata per migliorare le tue abilità di digitazione concentrandoci solo
+                    sull'essenziale: aiutarti a digitare in modo più rapido e preciso.</p>
+            </div>
+        </div>
+    </div>
+    <div class="modal" id="modal-about-touch-typing" role="dialog" aria-modal="true" aria-label="About Touch Typing">
+        <div class="modal-content">
+            <div class="div-modal-span-close">
+                <span class="modal-span-close chiara" data-modal-target="modal-about-touch-typing" aria-label="Close">&times;</span>
+            </div>
+            <div class="txt-about">
+                <p><b>Introduzione</b></p>
+                <p>Il touch typing, noto anche come <b>blind typing</b> (digitazione cieca) o <b>touch keyboarding</b>
+                    (digitazione tattile), è una tecnica di scrittura a tastiera che permette di digitare rapidamente e
+                    con precisione senza l'uso della vista per individuare i tasti. Un dattilografo conosce la posizione
+                    di ogni singolo tasto della tastiera attraverso la memoria muscolare.</p>
+                <p><b>Storia</b></p>
+                <p>Originariamente sviluppata con l'introduzione delle prime macchine da scrivere, la tecnica del touch
+                    typing ha visto diversi layout di tastiera nel corso degli anni. Inizialmente, le tastiere erano
+                    organizzate alfabeticamente (ABCDE...), ma presto si passò a layout modificati per rispondere alle
+                    esigenze dei telegrafisti, tra i primi utenti intensivi. Oggi, il layout QWERTY è il più diffuso,
+                    specialmente nei paesi anglofoni, e sebbene una teoria suggerisca che sia stato progettato per
+                    rallentare la digitazione e prevenire l'inceppamento delle macchine, questa spiegazione è oggetto di
+                    dibattito. Altri layout, come Dvorak e Colemak, sono stati progettati per aumentare la velocità e
+                    l'ergonomia, minimizzando il movimento delle dita.</p>
+                <p><b>Velocità</b></p>
+                <p>La velocità media è di circa 30-40 WPM (parole al minuto), mentre una velocità di 60-80 WPM è la
+                    velocità approssimativa per stare al passo con i propri pensieri.</p>
+                <p><b>Benefici del Touch Typing</b></p>
+                <ul>
+                    <li><b>Riduzione della capacità di spostamento dell'attenzione:</b>
+                        <ul>
+                            <li>Un dattilografo touch non ha bisogno di spostare la vista tra la tastiera (che è
+                                oscurata dalle dita e può essere scarsamente illuminata) e altre aree che richiedono
+                                attenzione. Questo aumenta la produttività e riduce il numero di errori.</li>
+                        </ul>
+                    </li>
+                    <li><b>Riduzione dell'affaticamento del collo:</b>
+                        <ul>
+                            <li>La digitazione tattile aiuta a migliorare la postura e a ridurre i dolori cervicali,
+                                mantenendo gli occhi concentrati sul display ed evitando di dare continuamente
+                                un'occhiata alla tastiera.</li>
+                        </ul>
+                    </li>
+                </ul>
+                <p><b>Layout QWERTY-US:</b></p>
+                <br><img src="assets/images/qwerty-us.jpg" alt="qwerty-us-img"><br>
+                <p><b>Layout DVORAK:</b></p>
+                <br><img src="assets/images/dvorak.jpg" alt="dvorak-img"><br>
+                <p><b>Layout COLEMAK:</b></p>
+                <br><img src="assets/images/colemak.jpg" alt="colemak"><br>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/vocab/mostFrequentWords.js" defer></script>
+    <script src="assets/vocab/paragraphs.js" defer></script>
+    <script src="assets/js/game.js" defer></script>
+    <!--La collocazione degli script in fondo all'elemento body migliora la velocità di visualizzazione, perché l'interpretazione degli script (specie script di grandi dimensioni) rallenta la visualizzazione. In alcuni casi risolve anche potenziali errori dovuti al posizionamento in head -->
+</body>
+
+</html>
